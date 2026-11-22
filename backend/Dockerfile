@@ -1,4 +1,4 @@
-FROM python:3.14-slim AS build
+FROM python:3.15-slim AS build
 
 COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /usr/local/bin/
 
@@ -33,7 +33,7 @@ RUN uvx --from patch-package-py p12y apply
 
 RUN OTODB_SECRET_KEY=build OTODB_SKIP_DB=1 uv run manage.py collectstatic --noinput
 
-FROM python:3.14-slim
+FROM python:3.15-slim
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
     ca-certificates git patch curl libstdc++6 ffmpeg \

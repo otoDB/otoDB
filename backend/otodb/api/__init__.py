@@ -5,8 +5,9 @@ import ninja
 import orjson
 from django.conf import settings
 from django.contrib.admin.views.decorators import staff_member_required
+from django.http import Http404
 from ninja import NinjaAPI
-from ninja.errors import Throttled
+from ninja.errors import HttpError, Throttled, ValidationError
 from ninja.parser import Parser
 from ninja.renderers import BaseRenderer
 from ninja.throttling import AnonRateThrottle, AuthRateThrottle
@@ -147,6 +148,27 @@ def _handle_api_error(request, exc: ApiError):
 	if exc.data is not None:
 		body['data'] = exc.data
 	return api.create_response(request, body, status=exc.status)
+
+
+@api.exception_handler(Http404)
+def _handle_not_found(request, exc: Http404):
+	return api.create_response(
+		request, {'code': ErrorCode.NO_MATCHING_ENTITIES}, status=404
+	)
+
+
+@api.exception_handler(HttpError)
+def _handle_http_error(request, exc: HttpError):
+	return api.create_response(
+		request, {'code': ErrorCode.INTERNAL_ERROR}, status=exc.status_code
+	)
+
+
+@api.exception_handler(ValidationError)
+def _handle_validation_error(request, exc: ValidationError):
+	return api.create_response(
+		request, {'code': ErrorCode.VALIDATION_ERROR}, status=422
+	)
 
 
 @api.exception_handler(Throttled)

@@ -98,7 +98,7 @@ export const dirtyEnhance = (
 				barrier.forms.forEach((f) => {
 					f.inert = false;
 				});
-				(barrier as Partial<Barrier>).orchestrator = undefined;
+				delete (barrier as Partial<Barrier>).orchestrator;
 			};
 			const orchestrator = barrier.orchestrator;
 

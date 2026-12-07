@@ -9,7 +9,7 @@ const group_RCs = (
 	items: RC[]
 ): {
 	route: Route;
-	entities: { rows: Row[]; ent_type: EntityModelType; ent_id: string }[];
+	entities: { rows: Row[]; ent_type: EntityModelType; ent_id: string; direct: boolean }[];
 }[] =>
 	(Object.values(Object.groupBy(items, (c) => c.route)) as RC[][])
 		.map((rent) => ({
@@ -30,8 +30,9 @@ const group_RCs = (
 					}));
 					const isOwn = (r: Row) => r.target_type === ent_type && r.tg_id === ent_id;
 					rows.sort((a, b) => Number(isOwn(b)) - Number(isOwn(a)));
-					return { ent_type, ent_id, rows };
+					return { ent_type, ent_id, rows, direct: rows.some(isOwn) };
 				})
+				.sort((a, b) => Number(b.direct) - Number(a.direct))
 		}))
 		.filter(({ entities }) => entities.length);
 

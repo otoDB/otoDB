@@ -187,7 +187,7 @@ const baseData = {
 	routes: [
 		{
 			route: Route.Media_Work_Update,
-			entities: [{ ent_type: 'mediawork' as const, ent_id: '1', rows: [titleRow] }]
+			entities: [{ ent_type: 'mediawork' as const, ent_id: '1', rows: [titleRow], direct: true }]
 		}
 	]
 };
@@ -228,11 +228,11 @@ export const ModeratorWithRevertAndRelations: Story = {
 			routes: [
 				{
 					route: Route.Work_Relation_Control,
-					entities: [{ ent_type: 'mediawork', ent_id: '1', rows: [relationRow] }]
+					entities: [{ ent_type: 'mediawork', ent_id: '1', rows: [relationRow], direct: true }]
 				},
 				{
 					route: Route.Tag_Work_Delete,
-					entities: [{ ent_type: 'tagwork', ent_id: '10', rows: [deletedRow] }]
+					entities: [{ ent_type: 'tagwork', ent_id: '10', rows: [deletedRow], direct: true }]
 				}
 			]
 		}
@@ -259,7 +259,7 @@ export const WindowedTextDiff: Story = {
 			routes: [
 				{
 					route: Route.Wiki_Edit,
-					entities: [{ ent_type: 'wikipage', ent_id: '5', rows: [wikiRow] }]
+					entities: [{ ent_type: 'wikipage', ent_id: '5', rows: [wikiRow], direct: true }]
 				}
 			]
 		}

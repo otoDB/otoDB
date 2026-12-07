@@ -37,7 +37,7 @@
 	const allKeys = $derived(
 		data.routes.flatMap((r, i) => r.entities.map((_, j) => entityKey(i, j)))
 	);
-	const allExpanded = $derived(allKeys.length > 0 && allKeys.every((k) => entityOpen[k] ?? true));
+	const allExpanded = $derived(allKeys.length > 0 && allKeys.every((k) => entityOpen[k] ?? false));
 	const toggleAll = () => {
 		const target = !allExpanded;
 		for (const k of allKeys) entityOpen[k] = target;
@@ -173,11 +173,11 @@
 					{routeNames[route]()}
 				</h3>
 				<ul class="flex list-none flex-col gap-3">
-					{#each entities as { ent_type, ent_id, rows }, j (j)}
+					{#each entities as { ent_type, ent_id, rows, direct }, j (j)}
 						<li>
 							<details
 								class="entity"
-								open={entityOpen[entityKey(i, j)] ?? true}
+								open={entityOpen[entityKey(i, j)] ?? (direct || !entities.some((e) => e.direct))}
 								ontoggle={(e) => (entityOpen[entityKey(i, j)] = e.currentTarget.open)}
 							>
 								<summary>

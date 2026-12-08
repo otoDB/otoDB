@@ -2,7 +2,7 @@ import re
 from enum import Enum
 from functools import reduce, wraps
 from itertools import groupby
-from urllib.parse import parse_qs, unquote, urlparse
+from urllib.parse import parse_qs, unquote, urlparse, urlsplit
 
 import lark
 from django.core.exceptions import ValidationError
@@ -1253,53 +1253,60 @@ def similar(request: HttpRequest, tag_slug: str):
 def query_connection(request: HttpRequest, url: str):
 	results = {}  # tag.pk -> (tag, has_connection)
 
+	split = urlsplit(url)
+	segments = split.path.rstrip('/').split('/')[:9]
+	variants = {url}
+	for i in range(1, len(segments) + 1):
+		prefix = f'{split.scheme}://{split.netloc}{"/".join(segments[:i])}'
+		variants |= {prefix, prefix + '/'}
+
 	# TagWork connections
-	twc_result = tag_work_connection_parser(url)
-	if twc_result:
-		site_type, content_id = twc_result
+	twc_results = {p for v in variants if (p := tag_work_connection_parser(v))}
+	if twc_results:
+		site_types, content_ids = zip(*twc_results)
 		for tag in TagWork.objects.filter(
-			tagworkconnection__site=site_type,
-			tagworkconnection__content_id=content_id,
+			tagworkconnection__site__in=site_types,
+			tagworkconnection__content_id__in=content_ids,
 			aliased_to__isnull=True,
 		):
 			results[tag.pk] = (tag, True)
 
 	# Song connections -> work_tag
-	sc_result = song_connection_parser(url)
-	if sc_result:
-		site_type, content_id = sc_result
+	sc_results = {p for v in variants if (p := song_connection_parser(v))}
+	if sc_results:
+		site_types, content_ids = zip(*sc_results)
 		for song in MediaSong.objects.filter(
-			mediasongconnection__site=site_type,
-			mediasongconnection__content_id=content_id,
+			mediasongconnection__site__in=site_types,
+			mediasongconnection__content_id__in=content_ids,
 		):
 			tag = song.work_tag
 			if tag.pk not in results:
 				results[tag.pk] = (tag, True)
 
 	# Media connections -> tag
-	mc_result = media_connection_parser(url)
-	if mc_result:
-		site_type, content_id = mc_result
+	mc_results = {p for v in variants if (p := media_connection_parser(v))}
+	if mc_results:
+		site_types, content_ids = zip(*mc_results)
 		for tag in TagWork.objects.filter(
-			tagworkmediaconnection__site=site_type,
-			tagworkmediaconnection__content_id=content_id,
+			tagworkmediaconnection__site__in=site_types,
+			tagworkmediaconnection__content_id__in=content_ids,
 			aliased_to__isnull=True,
 		):
 			if tag.pk not in results:
 				results[tag.pk] = (tag, True)
 
 	# Creator/profile connections -> tag
-	for conn_type, parser in profile_connection_parsers:
-		content_id = parser(url)
-		if content_id:
-			for tag in TagWork.objects.filter(
-				tagworkcreatorconnection__site=conn_type,
-				tagworkcreatorconnection__content_id=content_id,
-				aliased_to__isnull=True,
-			):
-				if tag.pk not in results:
-					results[tag.pk] = (tag, True)
-			break
+	profile_parser = make_alt_value_parser(*profile_connection_parsers)
+	pc_results = {p for v in variants if (p := profile_parser(v))}
+	if pc_results:
+		site_types, content_ids = zip(*pc_results)
+		for tag in TagWork.objects.filter(
+			tagworkcreatorconnection__site__in=site_types,
+			tagworkcreatorconnection__content_id__in=content_ids,
+			aliased_to__isnull=True,
+		):
+			if tag.pk not in results:
+				results[tag.pk] = (tag, True)
 
 	# Fallback: match tag names/aliases by last path segment of the URL
 	last_segment = urlparse(url).path.rstrip('/').split('/')[-1]

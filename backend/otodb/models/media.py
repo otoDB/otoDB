@@ -178,7 +178,13 @@ class MediaWork(RevisionTrackedModel):
 	created_at = models.DateTimeField(auto_now_add=True, db_index=True)
 
 	class RevisionMeta:
-		tracked_fields = ['title', 'description', 'rating', 'moved_to']
+		tracked_fields = [
+			'title',
+			'description',
+			'rating',
+			'thumbnail_source',
+			'moved_to',
+		]
 		entity_attrs = ['self', 'moved_to']
 
 		@staticmethod

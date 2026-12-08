@@ -211,7 +211,7 @@ RETURNS integer LANGUAGE sql STABLE AS $$
 	JOIN (VALUES
 		('otodb', 'mediasong', 5),
 		('otodb', 'mediasongconnection', 3),
-		('otodb', 'mediawork', 4),
+		('otodb', 'mediawork', 5),
 		('otodb', 'songrelation', 3),
 		('otodb', 'tagsong', 5),
 		('otodb', 'tagsonginstance', 2),
@@ -380,7 +380,7 @@ CREATE OR REPLACE TRIGGER zz_otodb_mediasongconnection_capture_d
 AFTER DELETE ON otodb_mediasongconnection
 FOR EACH ROW EXECUTE FUNCTION otodb_mediasongconnection_capture();
 
--- mediawork: tracked=['title', 'description', 'rating', 'moved_to']
+-- mediawork: tracked=['title', 'description', 'rating', 'thumbnail_source', 'moved_to']
 CREATE OR REPLACE FUNCTION otodb_mediawork_capture() RETURNS trigger LANGUAGE plpgsql AS $$
 DECLARE
 	rev bigint;
@@ -429,6 +429,15 @@ BEGIN
 		PERFORM otodb_emit_entity(cid, own_ct, NEW."id", route);
 		PERFORM otodb_emit_entity(cid, own_ct, NEW."moved_to_id", route);
 	END IF;
+	IF TG_OP = 'INSERT' OR NEW."thumbnail_source_id" IS DISTINCT FROM OLD."thumbnail_source_id" THEN
+		rev := coalesce(rev, otodb_current_revision());
+		INSERT INTO otodb_revisionchange (rev_id, target_type_id, target_id, target_column, target_value, deleted, restored)
+		VALUES (rev, own_ct, tid, 'thumbnail_source', NEW."thumbnail_source_id"::text, false, false)
+		ON CONFLICT (rev_id, target_type_id, target_id, target_column) DO UPDATE SET target_value = EXCLUDED.target_value
+		RETURNING id INTO cid;
+		PERFORM otodb_emit_entity(cid, own_ct, NEW."id", route);
+		PERFORM otodb_emit_entity(cid, own_ct, NEW."moved_to_id", route);
+	END IF;
 	IF TG_OP = 'INSERT' OR NEW."moved_to_id" IS DISTINCT FROM OLD."moved_to_id" THEN
 		rev := coalesce(rev, otodb_current_revision());
 		INSERT INTO otodb_revisionchange (rev_id, target_type_id, target_id, target_column, target_value, deleted, restored)
@@ -450,6 +459,7 @@ AFTER UPDATE ON otodb_mediawork
 FOR EACH ROW WHEN (OLD."title" IS DISTINCT FROM NEW."title"
 	 OR OLD."description" IS DISTINCT FROM NEW."description"
 	 OR OLD."rating" IS DISTINCT FROM NEW."rating"
+	 OR OLD."thumbnail_source_id" IS DISTINCT FROM NEW."thumbnail_source_id"
 	 OR OLD."moved_to_id" IS DISTINCT FROM NEW."moved_to_id")
 EXECUTE FUNCTION otodb_mediawork_capture();
 CREATE OR REPLACE TRIGGER zz_otodb_mediawork_capture_d

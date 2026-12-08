@@ -65,6 +65,7 @@ TABLES = [
 			('title', 'title', 'str'),
 			('description', 'description', 'str'),
 			('rating', 'rating', 'int'),
+			('thumbnail_source', 'thumbnail_source_id', 'fk'),
 			('moved_to', 'moved_to_id', 'fk'),
 		],
 		'entities': [

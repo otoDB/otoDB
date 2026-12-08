@@ -32,7 +32,7 @@
             const match = url.href.match(/v=([a-zA-Z0-9_-]{11})/);
             if (match) return { platform: 'youtube', id: match[1] };
         } else if (url.hostname.endsWith('bilibili.com')) {
-            const match = url.href.match(/\/video\/(BV[a-zA-Z0-9]{10})\//);
+            const match = url.pathname.match(/^\/video\/(BV[a-zA-Z0-9]{10})(?:\/|$)/);
             if (match) return { platform: 'bilibili', id: match[1] };
         } else if (url.hostname.endsWith('nicovideo.jp')) {
             const match = url.href.match(/\/watch\/([a-zA-Z]{2}[0-9]+)/);

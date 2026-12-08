@@ -1,7 +1,7 @@
 {
     "manifest_version": 3,
     "name": "otoDB",
-    "version": "1.4.1",
+    "version": "1.4.2",
     "description": "otoDB is a community-driven website consisting of a collaborative user-managed database and wiki.",
     "background": {
     	"service_worker": "background.js",
@@ -30,6 +30,13 @@
             "world": "MAIN"
         },
         {
+            "matches": ["https://platform.twitter.com/embed/*"],
+            "js": ["twitter.js"],
+            "run_at": "document_start",
+            "all_frames": true,
+            "world": "MAIN"
+        },
+        {
             "matches": ["https://otodb.net/*"],
             "js": ["otodb-prefs.js"],
             "run_at": "document_start"
@@ -47,7 +54,9 @@
         "https://*.nicoseiga.jp/*",
         "https://www.nicochart.jp/*",
         "*://www.youtube.com/*",
-        "*://www.youtube-nocookie.com/*"
+        "*://www.youtube-nocookie.com/*",
+        "https://platform.twitter.com/*",
+        "https://x.com/*"
     ],
     "declarative_net_request": {
         "rule_resources": [

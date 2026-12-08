@@ -468,7 +468,9 @@ profile_connection_parsers = [
 	(
 		ProfileConnectionTypes.NICONICO,
 		re_to_parser(
-			re.compile(r'https?:\/\/www\.nico(?:video|log)\.jp\/user\/(\d+)\/?')
+			re.compile(
+				r'https?:\/\/www\.nico(?:video|log)\.jp\/user\/(\d+)\/?(?:[?#].*)?'
+			)
 		),
 	),
 	(

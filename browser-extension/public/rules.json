@@ -36,13 +36,13 @@
     {
       "id": 4,
       "condition": {
-        "regexFilter": "^https://(www\\.youtube(-nocookie)?\\.com)/s/player/([^/]+)/player_embed_es6\\.vflset/(.+)$",
+        "regexFilter": "^https://(www\\.youtube(-nocookie)?\\.com)/s/player/([^/]+)/player_embed_es6(_tcl|)\\.vflset/(.+)$",
         "resourceTypes": ["script"]
       },
       "action": {
         "type": "redirect",
         "redirect": {
-          "regexSubstitution": "https://\\1/s/player/\\3/player_es6.vflset/\\4"
+          "regexSubstitution": "https://\\1/s/player/\\3/player_es6\\4.vflset/\\5"
         }
       }
     },

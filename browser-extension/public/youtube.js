@@ -1,6 +1,6 @@
 // Restore classic YouTube embed player.
 // rules.json swaps the embed's two bundles for the classic ones:
-//   /s/player/<hash>/player_embed_es6.vflset/* -> /s/player/<hash>/player_es6.vflset/*
+//   /s/player/<hash>/player_embed_es6[_tcl].vflset/* -> /s/player/<hash>/player_es6[_tcl].vflset/*
 //   /s/_/ytembeds/_/js/*                       -> /s/embeds/7c0ed1a1/www-embed-player-es6.vflset/www-embed-player-es6.js
 // 7c0ed1a1 is a pinned build. If that URL ever stops resolving, replace it with the hash the embed page
 // itself still uses for /s/embeds/<hash>/lottie-light.vflset/lottie-light.js.

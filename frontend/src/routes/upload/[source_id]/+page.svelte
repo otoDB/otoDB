@@ -164,16 +164,16 @@
 
 		{#if mode === 'create'}
 			<form method="POST" action="?/create" use:dirtyEnhance>
-				<table>
+				<table class="w-full">
 					<tbody>
 						<tr>
-							<th><label for="title">{m.large_factual_octopus_exhale()}</label></th>
+							<th class="w-24"><label for="title">{m.large_factual_octopus_exhale()}</label></th>
 							<td>
 								<input id="title" name="title" type="text" class="w-full" bind:value={title} />
 							</td>
 						</tr>
 						<tr>
-							<th><label for="description">{m.clear_lucky_peacock_pick()}</label></th>
+							<th class="w-24"><label for="description">{m.clear_lucky_peacock_pick()}</label></th>
 							<td>
 								<textarea
 									id="description"
@@ -184,7 +184,7 @@
 							</td>
 						</tr>
 						<tr>
-							<th><label>{m.good_dark_bumblebee_spur()}</label></th>
+							<th class="w-24"><label>{m.good_dark_bumblebee_spur()}</label></th>
 							<td>
 								<div class="flex gap-2">
 									{#each enumValues(Rating) as r, i (i)}
@@ -209,7 +209,7 @@
 							</td>
 						</tr>
 						<tr>
-							<th><label>{m.empty_legal_chicken_taste()}</label></th>
+							<th class="w-24"><label>{m.empty_legal_chicken_taste()}</label></th>
 							<td>
 								<TagsEditor bind:tags bind:cache suggestions={data.suggestions} />
 								<input type="hidden" name="tags_json" value={tagsJson} />

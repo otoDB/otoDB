@@ -31,12 +31,16 @@
 		background-color: var(--otodb-color-bg-primary);
 	}
 
+	tbody > tr {
+		background-color: var(--otodb-row-bg, transparent);
+	}
+
 	tbody > tr:nth-of-type(odd) {
-		background-color: color-mix(in hsl, transparent 40%, var(--otodb-color-bg-fainter));
+		--otodb-row-bg: color-mix(in hsl, transparent 40%, var(--otodb-color-bg-fainter));
 	}
 
 	tbody > tr:hover {
-		background-color: color-mix(
+		--otodb-row-bg: color-mix(
 			in hsl,
 			var(--otodb-color-bg-fainter) 80%,
 			var(--otodb-color-content-primary)

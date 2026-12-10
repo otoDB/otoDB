@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Table from '$lib/Table.svelte';
 	import { page } from '$app/state';
 	import Section from '$lib/Section.svelte';
 	import Pager from '$lib/Pager.svelte';
@@ -72,14 +73,14 @@
 	</form>
 	<hr class="my-5" />
 
-	<table class="w-full table-fixed">
+	<Table class="w-full min-w-fit table-fixed">
 		<colgroup>
-			<col />
+			<col class="w-34" />
 			<col class="w-24" />
 			<col class="w-24" />
 			<col class="w-24" />
 			<col class="w-24" />
-			<col class="w-40" />
+			<col class="w-30" />
 			<col class="w-32" />
 		</colgroup>
 		<thead>
@@ -124,7 +125,8 @@
 				</tr>
 			{/each}
 		</tbody>
-	</table>
+	</Table>
+
 	{#if data.results?.count}
 		<Pager
 			n_count={data.results.count}

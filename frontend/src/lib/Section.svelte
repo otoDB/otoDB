@@ -22,13 +22,15 @@
 <div class="relative mb-4">
 	{#if menuLinks}
 		<menu class="absolute right-0 bottom-[calc(100%-1px)] z-1">
-			<ul class="flex list-none gap-2">
+			<ul class="flex list-none flex-wrap gap-x-2">
 				{#each menuLinks as { pathname, title }, i (i)}
 					<li
 						aria-current={page.url.pathname.endsWith(encodeURI(pathname))}
 						class="bg-otodb-bg-faint/75 border-otodb-content-faint group relative border px-2"
 					>
-						<a href="/{pathname}" class="no-underline group-aria-current:pointer-events-none"
+						<a
+							href="/{pathname}"
+							class="group-aria-current:text-otodb-content-fainter no-underline group-aria-current:pointer-events-none"
 							>{title}</a
 						>
 					</li>

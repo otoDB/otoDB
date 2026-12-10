@@ -7,20 +7,19 @@
 	import { getLocale, locales } from '$lib/paraglide/runtime';
 	import { set_lang } from '$lib/languages';
 	import Icon from '$lib/Icon/Icon.svelte';
-	import type { ClassValue } from 'svelte/elements';
 
 	let {
-		user,
-		...props
+		user
 	}: {
 		user: null | { username: string };
-		class?: ClassValue;
 	} = $props();
 
 	const discordInviteCode = env.PUBLIC_DISCORD_INVITE_CODE;
 </script>
 
-<footer class={props.class}>
+<footer
+	class="mb-4 flex w-full flex-col-reverse items-center justify-between gap-3 text-center md:flex-row"
+>
 	<div class="footer-left"></div>
 
 	<div class="footer-center">
@@ -31,7 +30,7 @@
 			})}
 			{versions[currentVersion].name}
 			{#if PUBLIC_OTODB_HASH}
-				- <span>{PUBLIC_OTODB_HASH}</span>
+				- <span>{PUBLIC_OTODB_HASH.slice(0, 10)}</span>
 			{/if}
 		</span>
 		<div class="social-links">
@@ -65,14 +64,6 @@
 </footer>
 
 <style>
-	footer {
-		display: flex;
-		width: 100%;
-		justify-content: space-between;
-		align-items: center;
-		margin-bottom: 2rem;
-	}
-
 	.footer-left,
 	.footer-right {
 		flex: 1;

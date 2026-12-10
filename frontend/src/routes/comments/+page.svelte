@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Table from '$lib/Table.svelte';
 	import Section from '$lib/Section.svelte';
 
 	import { m } from '$lib/paraglide/messages.js';
@@ -10,12 +11,12 @@
 </script>
 
 <Section title={m.same_broad_haddock_pinch()}>
-	<table class="w-full table-fixed">
+	<Table class="w-full min-w-200 table-fixed">
 		<colgroup>
 			<col class="w-2/12" />
 			<col class="w-2/12" />
+			<col class="w-1/10" />
 			<col />
-			<col class="w-2/12" />
 		</colgroup>
 		<tbody>
 			{#each data.comments?.items as c, i (i)}
@@ -30,15 +31,15 @@
 						<a href="/user/{c.user.username}">{c.user.username}</a>
 					</td>
 					<td class="wrap-anywhere">
-						{c.comment}
+						<Time format="relative" date={c.submit_date} />
 					</td>
 					<td class="wrap-anywhere">
-						<Time format="relative" date={c.submit_date} />
+						{c.comment}
 					</td>
 				</tr>
 			{/each}
 		</tbody>
-	</table>
+	</Table>
 	{#if data.comments?.count}
 		<Pager n_count={data.comments.count} page_size={data.batch_size} />
 	{/if}

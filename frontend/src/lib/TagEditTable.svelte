@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Table from '$lib/Table.svelte';
 	import WorkTag from '$lib/WorkTag.svelte';
 	import { rawClient } from '$lib/api';
 	import { allCreatorRoles, creatorRole } from '$lib/enums/creatorRole';
@@ -60,7 +61,12 @@
 	};
 </script>
 
-<table>
+<Table class="min-w-150">
+	<colgroup>
+		<col class="w-1/2" />
+		<col class="w-1/5" />
+		<col class="w-1/2" />
+	</colgroup>
 	<thead>
 		<tr>
 			<th>{m.empty_legal_chicken_taste()}</th>
@@ -81,16 +87,18 @@
 					</td>
 					<td>
 						{#if tag.category === WorkTagCategory.Creator}
-							{#each allCreatorRoles as k (k)}
-								<label class="role-label">
-									<input
-										class="hidden"
-										type="checkbox"
-										checked={tag.creator_roles?.includes(creatorRole[k].id) || false}
-										onchange={() => toggle_creator_role(slug, creatorRole[k].id)}
-									/>{creatorRole[k].nameFn()}
-								</label>
-							{/each}
+							<div class="flex flex-wrap">
+								{#each allCreatorRoles as k (k)}
+									<label class="role-label">
+										<input
+											class="hidden"
+											type="checkbox"
+											checked={tag.creator_roles?.includes(creatorRole[k].id) || false}
+											onchange={() => toggle_creator_role(slug, creatorRole[k].id)}
+										/>{creatorRole[k].nameFn()}
+									</label>
+								{/each}
+							</div>
 						{:else}
 							{m.simple_less_marlin_enchant()}
 						{/if}
@@ -99,7 +107,7 @@
 			{/if}
 		{/each}
 	</tbody>
-</table>
+</Table>
 
 <style>
 	label.role-label {

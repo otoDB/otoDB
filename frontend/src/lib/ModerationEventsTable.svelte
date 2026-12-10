@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Table from '$lib/Table.svelte';
 	import { m } from './paraglide/messages';
 	import Time from '$lib/Time.svelte';
 	import type { components } from './schema';
@@ -37,7 +38,7 @@
 </script>
 
 {#if events?.items?.length}
-	<table class="w-full">
+	<Table class="w-full">
 		<thead>
 			<tr>
 				<th>{m.awake_aware_quail_bake()}</th>
@@ -78,7 +79,7 @@
 				</tr>
 			{/each}
 		</tbody>
-	</table>
+	</Table>
 {:else}
 	<p>{m.gray_still_wolf_nurture()}</p>
 {/if}

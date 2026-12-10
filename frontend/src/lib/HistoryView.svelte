@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Table from '$lib/Table.svelte';
 	import Time from '$lib/Time.svelte';
 	import { routeNames } from '$lib/enums/route';
 	import Pager from './Pager.svelte';
@@ -15,13 +16,17 @@
 	let { revisions, batch_size, page_param }: Props = $props();
 </script>
 
-<table class="w-full table-auto text-center">
-	<tbody>
+<Table class="w-full table-auto text-center">
+	<thead>
 		<tr>
-			<th>Version</th><th>Revision</th><th>Action</th><th>{m.fuzzy_crazy_cobra_lead()}</th><th
-				>{m.super_agent_pigeon_aim()}</th
-			><th>{m.weary_spicy_fly_attend()}</th>
+			<th>{m.real_known_pig_glow()}</th><th>{m.arable_direct_swan_glow()}</th><th
+				>{m.mild_full_sloth_work()}</th
+			><th>{m.fuzzy_crazy_cobra_lead()}</th><th>{m.super_agent_pigeon_aim()}</th><th
+				>{m.weary_spicy_fly_attend()}</th
+			>
 		</tr>
+	</thead>
+	<tbody>
 		{#each revisions.items as rev, i (i)}
 			<tr
 				><td>{rev.index}</td><td><a href="/revision/{rev.id}">#{rev.id}</a></td><td
@@ -37,5 +42,5 @@
 			</tr>
 		{/each}
 	</tbody>
-</table>
+</Table>
 <Pager page_size={batch_size} n_count={revisions.count} param_name={page_param} />

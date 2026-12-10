@@ -60,7 +60,7 @@ def _entity_info(
 			label = f'{title} (work #{entity_pk})' if title else f'work #{entity_pk}'
 			return label, f'{BASE_URL}/work/{entity_pk}'
 		case 'pool':
-			return f'pool #{entity_pk}', f'{BASE_URL}/list/{entity_pk}'
+			return f'list #{entity_pk}', f'{BASE_URL}/list/{entity_pk}'
 		case 'tagwork':
 			from otodb.models.tag import TagWork
 
@@ -71,6 +71,16 @@ def _entity_info(
 			)
 			label = slug or f'tag #{entity_pk}'
 			return label, f'{BASE_URL}/tag/{slug}' if slug else None
+		case 'tagsong':
+			from otodb.models.tag import TagSong
+
+			slug: str | None = (
+				TagSong.objects.filter(pk=entity_pk)
+				.values_list('slug', flat=True)
+				.first()
+			)
+			label = slug or f'song attribute #{entity_pk}'
+			return label, f'{BASE_URL}/song_attribute/{slug}' if slug else None
 		case 'account':
 			from otodb.account.models import Account
 

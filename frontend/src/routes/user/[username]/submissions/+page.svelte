@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Table from '$lib/Table.svelte';
 	import { page } from '$app/state';
 	import {
 		enumValues,
@@ -99,7 +100,7 @@
 	<hr class="my-2" />
 	<h2>{SubmissionStandingNames[standing]()}</h2>
 	{#if data.submissions?.items.length}
-		<table class="w-full">
+		<Table class="w-full min-w-max">
 			<thead
 				><tr>
 					<th>{m.large_factual_octopus_exhale()}</th>
@@ -118,7 +119,7 @@
 			<tbody>
 				{#each data.submissions.items as src, i (i)}
 					<tr>
-						<td class="whitespace-nowrap">
+						<td>
 							{#if isBound}
 								<a href="/work/{src.media}">#{src.media} - {src.title || src.url}</a>
 							{:else}
@@ -148,7 +149,7 @@
 					</tr>
 				{/each}
 			</tbody>
-		</table>
+		</Table>
 	{:else}
 		<p>{m.moving_such_seal_hug()}</p>
 	{/if}

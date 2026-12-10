@@ -12,7 +12,7 @@
 {:else}
 	<div
 		class={[
-			'bg-otodb-bg-primary text-otodb-content-fainter missing-thumbnail flex flex-col items-center justify-center',
+			'bg-otodb-bg-primary text-otodb-content-fainter missing-thumbnail flex max-w-full flex-col items-center justify-center',
 			props.class
 		]}
 	>

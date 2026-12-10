@@ -55,7 +55,7 @@
       "action": {
         "type": "redirect",
         "redirect": {
-          "regexSubstitution": "https://\\1/s/embeds/7c0ed1a1/www-embed-player-es6.vflset/www-embed-player-es6.js"
+          "regexSubstitution": "https://\\1/s/embeds/2c22fc3b/www-embed-player-es6.vflset/www-embed-player-es6.js"
         }
       }
     }

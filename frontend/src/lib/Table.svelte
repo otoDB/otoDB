@@ -9,7 +9,7 @@
 	let { children, ...rest }: Props = $props();
 </script>
 
-<div class="@container w-full overflow-x-auto">
+<div class="@container isolate w-full overflow-x-auto">
 	<table {...rest}>
 		{@render children()}
 	</table>

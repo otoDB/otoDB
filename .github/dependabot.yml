@@ -1,0 +1,9 @@
+version: 2
+updates:
+  - package-ecosystem: "uv"
+    directory: "/backend"
+    schedule:
+      interval: "daily"
+    open-pull-requests-limit: 0 # disables it
+    allow:
+      - dependency-name: "yt-dlp"
